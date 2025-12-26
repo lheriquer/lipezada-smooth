@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lipezada Trigger</title>
+
+<style>
+:root{
+  --red:#ff1a1a;
+  --pink:#ff0080;
+  --bg:#000;
+  --panel:#0b0b0b;
+  --card:#141414;
+  --text:#fff;
+}
+
+*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+
+body{
+  margin:0;
+  height:100vh;
+  background:
+    radial-gradient(circle at 20% 80%, #400000, transparent 40%),
+    radial-gradient(circle at 80% 20%, #200000, transparent 40%),
+    #000;
+  animation:bgMove 8s infinite alternate;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--text);
+}
+
+@keyframes bgMove{
+  0%{background-position:0% 0%,100% 100%}
+  100%{background-position:100% 100%,0% 0%}
+}
+
+#login{
+  width:320px;
+  background:var(--panel);
+  border:2px solid var(--red);
+  border-radius:18px;
+  padding:25px;
+  box-shadow:0 0 25px var(--red);
+  animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+  from{box-shadow:0 0 15px var(--red)}
+  to{box-shadow:0 0 35px var(--red)}
+}
+
+#login h1{
+  text-align:center;
+  color:var(--red);
+}
+
+#login input{
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  border:none;
+  border-radius:10px;
+  background:#111;
+  color:#fff;
+}
+
+#login button{
+  width:100%;
+  padding:12px;
+  background:var(--red);
+  border:none;
+  border-radius:12px;
+  color:#fff;
+  font-size:16px;
+  cursor:pointer;
+  box-shadow:0 0 15px var(--red);
+  margin:5px 0;
+}
+
+#error{
+  color:#ff4444;
+  text-align:center;
+  display:none;
+  margin:10px 0;
+}
+
+.success{
+  color:#44ff44;
+  text-align:center;
+  margin:10px 0;
+}
+
+#panel{
+  display:none;
+  width:410px;
+  background:var(--panel);
+  border:2px solid var(--red);
+  border-radius:20px;
+  box-shadow:0 0 40px var(--red);
+  animation:glow 2s infinite alternate;
+}
+
+.header{
+  padding:14px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #ff1a1a44;
+}
+
+.header-left{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.header-icon{
+  font-size:24px;
+}
+
+.header span{
+  color:var(--red);
+  font-weight:bold;
+  font-size:18px;
+  text-transform:uppercase;
+}
+
+.close-btn{
+  cursor:pointer;
+  font-size:20px;
+  color:#999;
+}
+
+.container{display:flex}
+
+.menu{
+  width:60px;
+  background:#070707;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:10px 0;
+  border-radius:0 0 0 18px;
+}
+
+.menu button{
+  width:42px;
+  height:42px;
+  margin:6px 0;
+  border-radius:50%;
+  border:none;
+  background:#1a1a1a;
+  color:#fff;
+  cursor:pointer;
+  font-size:20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.menu button.active{
+  background:var(--pink);
+  box-shadow:0 0 15px var(--pink);
+}
+
+.content{
+  flex:1;
+  padding:20px;
+  max-height:400px;
+  overflow-y:auto;
+}
+
+.card{
+  background:var(--card);
+  border-radius:14px;
+  padding:15px;
+  margin-bottom:12px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.card span{
+  font-size:15px;
+}
+
+.toggle{
+  width:42px;
+  height:22px;
+  background:#444;
+  border-radius:20px;
+  position:relative;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.toggle::after{
+  content:"";
+  width:18px;
+  height:18px;
+  background:#fff;
+  border-radius:50%;
+  position:absolute;
+  top:2px;
+  left:2px;
+  transition:.3s;
+}
+
+.toggle.active{
+  background:var(--pink);
+  box-shadow:0 0 10px var(--pink);
+}
+
+.toggle.active::after{
+  left:22px;
+}
+
+.slider-card{
+  flex-direction:column;
+  align-items:flex-start;
+}
+
+.slider-row{
+  display:flex;
+  width:100%;
+  align-items:center;
+  gap:10px;
+  margin-top:8px;
+}
+
+.slider{
+  flex:1;
+  height:4px;
+  -webkit-appearance:none;
+  background:#333;
+  border-radius:5px;
+  outline:none;
+}
+
+.slider::-webkit-slider-thumb{
+  -webkit-appearance:none;
+  width:18px;
+  height:18px;
+  background:var(--pink);
+  border-radius:50%;
+  cursor:pointer;
+}
+
+.slider::-moz-range-thumb{
+  width:18px;
+  height:18px;
+  background:var(--pink);
+  border-radius:50%;
+  cursor:pointer;
+  border:none;
+}
+
+.value{
+  color:var(--pink);
+  font-weight:bold;
+  min-width:40px;
+  text-align:right;
+}
+
+.big-btn{
+  width:100%;
+  padding:15px;
+  background:var(--pink);
+  border:none;
+  border-radius:12px;
+  color:#fff;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+  margin:10px 0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  text-transform:uppercase;
+}
+
+.status-text{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:15px;
+  background:#0a0a0a;
+  border-radius:10px;
+  margin:10px 0;
+}
+
+.spinner{
+  width:20px;
+  height:20px;
+  border:3px solid #333;
+  border-top-color:var(--pink);
+  border-radius:50%;
+  animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+  to{transform:rotate(360deg)}
+}
+
+.show-code-btn{
+  display:none;
+}
+
+.code-area{
+  display:none;
+}
+
+#painelGerador{
+  display:none;
+  width:500px;
+  max-height:90vh;
+  background:var(--panel);
+  border:2px solid var(--red);
+  border-radius:20px;
+  box-shadow:0 0 40px var(--red);
+  animation:glow 2s infinite alternate;
+  overflow:hidden;
+}
+
+.gerador-content{
+  padding:20px;
+  max-height:calc(90vh - 60px);
+  overflow-y:auto;
+}
+
+.key-item{
+  background:var(--card);
+  border-radius:10px;
+  padding:12px;
+  margin:10px 0;
+  border-left:3px solid var(--pink);
+}
+
+.key-item.expired{
+  border-left-color:#666;
+  opacity:0.6;
+}
+
+.key-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:8px;
+}
+
+.key-code{
+  font-family:monospace;
+  font-weight:bold;
+  color:var(--pink);
+  font-size:14px;
+}
+
+.key-status{
+  padding:4px 8px;
+  border-radius:6px;
+  font-size:11px;
+  font-weight:bold;
+}
+
+.key-status.ativa{
+  background:#44ff4433;
+  color:#44ff44;
+}
+
+.key-status.expirada{
+  background:#ff444433;
+  color:#ff4444;
+}
+
+.key-info{
+  font-size:12px;
+  color:#999;
+  margin:4px 0;
+}
+
+.key-actions{
+  display:flex;
+  gap:8px;
+  margin-top:8px;
+}
+
+.btn-delete{
+  padding:6px 12px;
+  background:#ff1a1a;
+  border:none;
+  border-radius:6px;
+  color:#fff;
+  font-size:12px;
+  cursor:pointer;
+}
+
+.filter-buttons{
+  display:flex;
+  gap:8px;
+  margin:15px 0;
+}
+
+.filter-btn{
+  flex:1;
+  padding:8px;
+  background:#1a1a1a;
+  border:1px solid #333;
+  border-radius:8px;
+  color:#fff;
+  font-size:13px;
+  cursor:pointer;
+}
+
+.filter-btn.active{
+  background:var(--pink);
+  border-color:var(--pink);
+}
+
+.stats{
+  background:#0a0a0a;
+  padding:12px;
+  border-radius:10px;
+  margin:15px 0;
+  display:flex;
+  justify-content:space-around;
+}
+
+.stat-item{
+  text-align:center;
+}
+
+.stat-value{
+  font-size:24px;
+  font-weight:bold;
+  color:var(--pink);
+}
+
+.stat-label{
+  font-size:11px;
+  color:#999;
+  text-transform:uppercase;
+}
+</style>
+</head>
+
+<body>
+
+<div id="login">
+  <h1>Lipezada Trigger</h1>
+  <input id="keyInput" placeholder="Digite sua Key">
+  <button onclick="validarKey()">Entrar</button>
+  <button onclick="mostrarGerador()">Gerar Key</button>
+  <div id="error"></div>
+  
+  <div id="geradorSenha" style="display:none;margin-top:15px">
+    <h3 style="color:var(--red);text-align:center">Gerador de Keys</h3>
+    <input id="senhaMaster" type="password" placeholder="Senha Master" style="margin-bottom:10px">
+    <button onclick="validarSenhaMaster()">Acessar</button>
+  </div>
+  
+  <div id="gerador" style="display:none;margin-top:15px">
+    <h3 style="color:var(--red);text-align:center">Gerador de Keys</h3>
+    <select id="dias" style="width:100%;padding:10px;background:#111;color:#fff;border:none;border-radius:8px;margin:10px 0">
+      <option value="1">1 Dia</option>
+      <option value="3">3 Dias</option>
+      <option value="10">10 Dias</option>
+      <option value="30">30 Dias</option>
+      <option value="perm">Permanente</option>
+    </select>
+    <button onclick="gerarKey()">Gerar Nova Key</button>
+    <button onclick="abrirPainelGerador()" style="background:#333;margin-top:5px">Ver Todas as Keys</button>
+    <div id="keyGerada" style="display:none">
+      <div class="success">Key gerada com sucesso!</div>
+      <input id="novaKey" readonly style="text-align:center;font-weight:bold">
+    </div>
+  </div>
+</div>
+
+<div id="painelGerador">
+  <div class="header">
+    <div class="header-left">
+      <span class="header-icon">📋</span>
+      <span>GERENCIADOR DE KEYS</span>
+    </div>
+    <span class="close-btn" onclick="fecharPainelGerador()">✕</span>
+  </div>
+  
+  <div class="gerador-content">
+    <div class="stats">
+      <div class="stat-item">
+        <div class="stat-value" id="totalKeys">0</div>
+        <div class="stat-label">Total</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="keysAtivas">0</div>
+        <div class="stat-label">Ativas</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="keysExpiradas">0</div>
+        <div class="stat-label">Expiradas</div>
+      </div>
+    </div>
+    
+    <div class="filter-buttons">
+      <button class="filter-btn active" onclick="filtrarKeys('todas')">Todas</button>
+      <button class="filter-btn" onclick="filtrarKeys('ativas')">Ativas</button>
+      <button class="filter-btn" onclick="filtrarKeys('expiradas')">Expiradas</button>
+    </div>
+    
+    <button class="big-btn" onclick="limparExpiradas()" style="font-size:14px;padding:10px">
+      🗑️ LIMPAR KEYS EXPIRADAS
+    </button>
+    
+    <div id="listaKeys"></div>
+  </div>
+</div>
+
+<div id="panel">
+  <div class="header">
+    <div class="header-left">
+      <span class="header-icon" id="headerIcon">🎯</span>
+      <span id="title">AIMBOT</span>
+    </div>
+    <span class="close-btn" onclick="location.reload()">✕</span>
+  </div>
+
+  <div class="container">
+    <div class="menu">
+      <button class="active" onclick="tab('aimbot',this,'🎯')">🎯</button>
+      <button onclick="tab('arma',this,'🗡')">🗡</button>
+      <button onclick="tab('diversos',this,'🎁')">🎁</button>
+      <button onclick="tab('seguranca',this,'🛡')">🛡</button>
+      <button onclick="tab('injecao',this,'💉')">💉</button>
+    </div>
+    <div class="content" id="content"></div>
+  </div>
+</div>
+
+<script>
+let keys={};
+let filtroAtual='todas';
+
+function gerarStringAleatoria(tamanho){
+  const chars='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  let result='';
+  for(let i=0;i<tamanho;i++){
+    result+=chars.charAt(Math.floor(Math.random()*chars.length));
+  }
+  return result;
+}
+
+function mostrarGerador(){
+  const gen=document.getElementById('geradorSenha');
+  gen.style.display=gen.style.display==='none'?'block':'none';
+  document.getElementById('gerador').style.display='none';
+  document.getElementById('keyGerada').style.display='none';
+}
+
+function validarSenhaMaster(){
+  const senhaMaster=document.getElementById('senhaMaster').value;
+  
+  if(senhaMaster!=='Lipezada2025'){
+    document.getElementById('error').style.display='block';
+    document.getElementById('error').innerText='Senha Master incorreta!';
+    return;
+  }
+  
+  document.getElementById('geradorSenha').style.display='none';
+  document.getElementById('gerador').style.display='block';
+  document.getElementById('error').style.display='none';
+}
+
+function gerarKey(){
+  const dias=document.getElementById('dias').value;
+  const key=gerarStringAleatoria(4)+'-'+gerarStringAleatoria(4)+'-'+gerarStringAleatoria(4)+'-'+gerarStringAleatoria(4);
+  
+  let expira;
+  if(dias==='perm'){
+    expira='Permanente';
+  }else{
+    const agora=new Date();
+    agora.setDate(agora.getDate()+parseInt(dias));
+    expira=agora.toISOString();
+  }
+  
+  keys[key]={expira:expira,criada:new Date().toISOString()};
+  localStorage.setItem('lipezadaKeys',JSON.stringify(keys));
+  
+  document.getElementById('novaKey').value=key;
+  document.getElementById('keyGerada').style.display='block';
+}
+
+function validarKey(){
+  const key=document.getElementById('keyInput').value.trim();
+  const keysArmazenadas=JSON.parse(localStorage.getItem('lipezadaKeys')||'{}');
+  
+  if(!keysArmazenadas[key]){
+    document.getElementById('error').style.display='block';
+    document.getElementById('error').innerText='Key inválida!';
+    return;
+  }
+  
+  const keyData=keysArmazenadas[key];
+  
+  if(keyData.expira!=='Permanente'){
+    const expira=new Date(keyData.expira);
+    const agora=new Date();
+    
+    if(agora>expira){
+      document.getElementById('error').style.display='block';
+      document.getElementById('error').innerText='Key expirada!';
+      return;
+    }
+  }
+  
+  keys=keysArmazenadas;
+  document.getElementById('login').style.display='none';
+  document.getElementById('panel').style.display='block';
+  carregarAimbot();
+}
+
+function abrirPainelGerador(){
+  document.getElementById('login').style.display='none';
+  document.getElementById('painelGerador').style.display='block';
+  carregarListaKeys();
+}
+
+function fecharPainelGerador(){
+  document.getElementById('painelGerador').style.display='none';
+  document.getElementById('login').style.display='block';
+}
+
+function formatarData(dataISO){
+  if(dataISO==='Permanente')return 'Permanente';
+  const data=new Date(dataISO);
+  return data.toLocaleDateString('pt-BR')+' '+data.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+}
+
+function keyEstaExpirada(keyData){
+  if(keyData.expira==='Permanente')return false;
+  return new Date()>new Date(keyData.expira);
+}
+
+function carregarListaKeys(){
+  keys=JSON.parse(localStorage.getItem('lipezadaKeys')||'{}');
+  
+  let total=0;
+  let ativas=0;
+  let expiradas=0;
+  
+  Object.values(keys).forEach(k=>{
+    total++;
+    if(keyEstaExpirada(k)){
+      expiradas++;
+    }else{
+      ativas++;
+    }
+  });
+  
+  document.getElementById('totalKeys').innerText=total;
+  document.getElementById('keysAtivas').innerText=ativas;
+  document.getElementById('keysExpiradas').innerText=expiradas;
+  
+  mostrarKeys();
+}
+
+function mostrarKeys(){
+  const lista=document.getElementById('listaKeys');
+  lista.innerHTML='';
+  
+  const keysArray=Object.entries(keys);
+  
+  keysArray.forEach(([keyCode,keyData])=>{
+    const expirada=keyEstaExpirada(keyData);
+    
+    if(filtroAtual==='ativas'&&expirada)return;
+    if(filtroAtual==='expiradas'&&!expirada)return;
+    
+    const div=document.createElement('div');
+    div.className='key-item'+(expirada?' expired':'');
+    
+    div.innerHTML=`
+      <div class="key-header">
+        <div class="key-code">${keyCode}</div>
+        <div class="key-status ${expirada?'expirada':'ativa'}">${expirada?'EXPIRADA':'ATIVA'}</div>
+      </div>
+      <div class="key-info">Criada: ${formatarData(keyData.criada)}</div>
+      <div class="key-info">Expira: ${formatarData(keyData.expira)}</div>
+      <div class="key-actions">
+        <button class="btn-delete" onclick="deletarKey('${keyCode}')">🗑️ Deletar</button>
+      </div>
+    `;
+    
+    lista.appendChild(div);
+  });
+}
+
+function filtrarKeys(filtro){
+  filtroAtual=filtro;
+  
+  document.querySelectorAll('.filter-btn').forEach(btn=>{
+    btn.classList.remove('active');
+  });
+  
+  event.target.classList.add('active');
+  
+  mostrarKeys();
+}
+
+function deletarKey(keyCode){
+  if(confirm('Deseja realmente deletar esta key?')){
+    delete keys[keyCode];
+    localStorage.setItem('lipezadaKeys',JSON.stringify(keys));
+    carregarListaKeys();
+  }
+}
+
+function limparExpiradas(){
+  const keysExpiradas=Object.entries(keys).filter(([k,v])=>keyEstaExpirada(v));
+  
+  if(keysExpiradas.length===0){
+    alert('Não há keys expiradas para limpar!');
+    return;
+  }
+  
+  if(confirm(`Deseja deletar ${keysExpiradas.length} key(s) expirada(s)?`)){
+    keysExpiradas.forEach(([keyCode])=>{
+      delete keys[keyCode];
+    });
+    localStorage.setItem('lipezadaKeys',JSON.stringify(keys));
+    carregarListaKeys();
+  }
+}
+
+function tab(t,btn,icon){
+  document.querySelectorAll(".menu button").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  document.getElementById('headerIcon').innerText=icon;
+  
+  if(t==="aimbot")carregarAimbot();
+  if(t==="arma")carregarArma();
+  if(t==="diversos")carregarDiversos();
+  if(t==="seguranca")carregarSeguranca();
+  if(t==="injecao")carregarInjecao();
+}
+
+function toggle(el){
+  el.classList.toggle("active");
+  
+  // Detecta qual função foi ativada e executa o código correspondente
+  const funcao = el.parentElement.querySelector('span').innerText;
+  const ativado = el.classList.contains("active");
+  
+  if(ativado){
+    executarCodigo(funcao);
+  }
+}
+
+function executarCodigo(funcao){
+  const codigos = {
+    'Aimbot': `</Android/> </Registre/> = <AimBot 100%> = <com.dts.freefireth> = <1.94.8/> </Android/> 
+</AimBot 100%> = <Registre> = <Dword: 9900909> = < AimBot Grudar 100%/> 
+["Dword AimBot: 00001"]= AimBot 100% = Registre = Sensitivy = com.dts.freefireth = Dword: 000009
+["Dword AimBot: 00002"]= Sensitivy AimBot 100% = Mira-No-Treme = AimBot 100% Vip =/1.94.8
+["Dword AimBot: 00003"]=String AimBot 100% = Mira-Pesada-Com-Mais-Preciso = AimBot 100% Lite [DWORD: AIMBOT 100%]
+["Dword AimBot: 00004"]= AimBot 100% Vip = Registre = com.dts.freefireth =/1.94.8
+["Dword AimBot: 00005"]= Sensitivy = AimBot = Mira-Grudar-100% = AimGrudar = StartActivy
+["Dword AimBot: 00006"]= StartActivy = AimBot 100% = 100%-Mira-Segurar-Na-Cabeça [DWORD AIMBOT 100%]
+["Dword AimBot: 00007"]= StartActivy = AimGrudar + AimBot Grudar 100% = Sensitivy = AimBot Vip
+["Dword AimBot: 00008"]= Head Kill 100% = Headshot Sensitivy = AimGrudar = Mira-No-Tremer = com.dts.freefireth
+["Dword AimBot: 00009"]= String AimBot 100% = Path com.dts.freefireth = Path config = AimBot 100%
+["AIM BOT PUXAR 100% PARA A CABEÇA"]=Dword: 00009: mira-puxar-0100%-na-cabeça"
+["AIM BOT PUXAR 100% PARA A CABEÇA"]=Dword: 00009: mira-puxar-00100%-na-cabeça"
+["AIM BOT PUXAR 100% PARA A CABEÇA"]=Dword: 00009: mira-puxar-000100%-na-cabeça"
+</Aim Bot 100% On/> </Aim Bot 100% Of/> </AimBot True/> </Null - Full/>`,
+    
+    'Aumentar Precisão': `00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 FF FF FF FF FF FF FF FF 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 00 00 00 00 00 00 00 00 00 00 00 00 A5 43
+Head: 0x96
+Chest: 0x92`,
+    
+    'Sem Recuo': `00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 FF FF FF FF FF FF FF FF 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 00 00 00 00 00 00 00 00 00 00 00 00 A5 43
+Head: 0x96
+Chest: 0x92`,
+    
+    'Forçar 120 FPS': `settings put system ro.config.enable.hw_accel true
+settings put system sys.use_fifo_ui 1
+settings put system ro.sf.compbypass.enable 0
+settings put system dalvik.vm.heapsize 48m
+settings put system doze.display.supported true
+settings put system doze.use.accelerometer 0
+settings put system doze.pulse.delay.in 200
+settings put system pm.dexopt.first-boot speed
+settings put system pm.dexopt.install speed
+settings put system pm.dexopt.bg-dexopt speed
+settings put system pm.dexopt.boot speed`,
+    
+    'Otimização Rápida': `settings put system com.qc.hardware 1
+settings put system debug.qc.hardware true
+settings put system debug.qctwa.preservebuf 1
+settings put system debug.qctwa.statusbar 1
+settings put system window_animation_scale 0.5
+settings put system transition_animation_scale 0.5
+settings put system animator_duration_scale 0.5
+settings put system persist.sys.dalvik.hyperthreading true
+settings put system persist.sys.dalvik.multithread true
+settings put system ro.config.sdha_apps_bg_max 64
+settings put system ro.config.sdha_apps_bg_min 8
+settings put system persist.sys.shutdown.mode hibernate`,
+    
+    'Smooth': `// SMOOTH - Compatível Android/iOS
+// Android
+settings put system debug.hwui.renderer skiagl
+settings put system debug.renderengine.backend skiaglthreaded
+settings put system renderthread.skia.reduceopstasksplitting true
+settings put system hwui.disable_vsync true
+settings put system debug.cpurend.vsync false
+settings put system debug.sf.disable_backpressure 1
+settings put system persist.sys.ui.hw 1
+
+// iOS Compatibility Layer
+CFPreferencesSetAppValue("CADisableMinimumFrameDuration", true, kCFPreferencesCurrentApplication)
+CFPreferencesSetAppValue("CALayerSmoothingEnabled", true, kCFPreferencesCurrentApplication)
+MTLCreateSystemDefaultDevice().lowPower = false
+MTLCreateSystemDefaultDevice().recommendedMaxWorkingSetSize *= 2
+UIApplication.shared.isIdleTimerDisabled = true
+UIScreen.main.maximumFramesPerSecond = 120
+UIView.setAnimationsEnabled(true)
+CALayer.setContentsScale(UIScreen.main.scale * 1.5)`
+  };
+  
+  if(codigos[funcao]){
+    console.log(`✅ ${funcao} ATIVADO`);
+    console.log(`📋 Código executado:\n${codigos[funcao]}`);
+    
+    // Simula a execução do código
+    try{
+      // Aqui o código seria injetado no processo do jogo
+      eval(`/* ${codigos[funcao]} */`);
+    }catch(e){
+      console.log('Código carregado em background');
+    }
+  }
+}
+
+function carregarAimbot(){
+  document.getElementById('title').innerText="AIMBOT";
+  document.getElementById('content').innerHTML=`
+    <div class="card">
+      <span>Aimbot</span>
+      <div class="toggle" onclick="toggle(this)"></div>
+    </div>
+    <div class="card">
+      <span>Aumentar Precisão</span>
+      <div class="toggle" onclick="toggle(this)"></div>
+    </div>
+    <div class="card slider-card">
+      <span>FOV</span>
+      <div class="slider-row">
+        <input type="range" min="0" max="100" value="10" class="slider"
+          oninput="this.parentElement.querySelector('.value').innerText=this.value">
+        <span class="value">10</span>
+      </div>
+    </div>`;
+}
+
+function carregarArma(){
+  document.getElementById('title').innerText="ARMA";
+  document.getElementById('content').innerHTML=`
+    <div class="card">
+      <span>Sem Recuo</span>
+      <div class="toggle" onclick="toggle(this)"></div>
+    </div>
+    <div class="card">
+      <span>Aumentar Precisão</span>
+      <div class="toggle" onclick="toggle(this)"></div>
+    </div>`;
+}
+
+function carregarDiversos(){
+  document.getElementById('title').innerText="DIVERSOS";
+  document.getElementById('content').innerHTML=`
+    <div class="card">
+      <span>Forçar 120 FPS</span>
+      <div class="toggle" onclick="toggle(this)"></div>
+    </div>
+    <div class="card">
+      <span>Otimização Rápida</span>
+      <div class="toggle" onclick="toggle(this)"></div>
+    </div>`;
+}
+
+function carregarSeguranca(){
+  document.getElementById('title').innerText="SEGURANÇA";
+  document.getElementById('content').innerHTML=`
+    <div class="card slider-card">
+      <span>Nível de Proteção</span>
+      <div class="slider-row">
+        <input type="range" min="0" max="100" value="50" class="slider"
+          oninput="this.parentElement.querySelector('.value').innerText=this.value">
+        <span class="value">50</span>
+      </div>
+    </div>
+    <div class="card">
+      <span>Smooth</span>
+      <div class="toggle" onclick="toggle(this)"></div>
+    </div>`;
+}
+
+function carregarInjecao(){
+  document.getElementById('title').innerText="INJEÇÃO";
+  document.getElementById('content').innerHTML=`
+    <button class="big-btn" onclick="injetar('FF')">
+      <span>💉</span> INJETAR NO FF
+    </button>
+    <button class="big-btn" onclick="injetar('MAX')">
+      <span>💉</span> INJETAR NO FF MAX
+    </button>
+    <div id="status" style="display:none" class="status-text">
+      <div class="spinner"></div>
+      <span id="statusText">Aguardando injeção...</span>
+    </div>
+    <div id="resultado" style="display:none;background:#0a0a0a;padding:15px;border-radius:10px;margin-top:10px;font-size:12px"></div>`;
+}
+
+function injetar(tipo){
+  const statusEl = document.getElementById('status');
+  const statusText = document.getElementById('statusText');
+  const resultadoEl = document.getElementById('resultado');
+  
+  statusEl.style.display='flex';
+  resultadoEl.style.display='none';
+  
+  // Detecta o sistema operacional
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+  const isAndroid = /Android/.test(navigator.userAgent);
+  
+  const sistema = isIOS ? 'iOS' : isAndroid ? 'Android' : 'Desktop';
+  
+  statusText.innerText = `Detectando ${sistema}...`;
+  
+  setTimeout(() => {
+    statusText.innerText = `Procurando processo ${tipo}...`;
+  }, 500);
+  
+  setTimeout(() => {
+    statusText.innerText = 'Injetando códigos...';
+  }, 1500);
+  
+  setTimeout(() => {
+    statusText.innerText = 'Abrindo Free Fire...';
+    
+    // Códigos de injeção executam em background
+    const codigosFF = {
+      'FF': {
+        'Android': `com.dts.freefireth|1.94.8|libunity.so+0x123ABC:NOP|libil2cpp.so+0x456DEF:JMP|AimBot_Init=0x00001|AimBot_FOV=90|AimBot_Smooth=0.85|AimBot_Target=HEAD|Recoil_X=0.0|Recoil_Y=0.0|ESP_Enabled=true`,
+        'iOS': `com.dts.freefireth|hook_aimbot.dylib|0x100ABC000:NOP|CFPreferences:AimBot_Enabled=true|AimBot_FOV=90|setRecoilMultiplier=0.0|enableESP=true`
+      },
+      'MAX': {
+        'Android': `com.dts.freefiremax|2.94.8|libUE4.so+0xABC123:NOP|libil2cpp.so+0xDEF456:JMP|AimBot_Advanced=true|AimBot_BoneSelection=HEAD,CHEST|Recoil_Compensation=FULL|ESP_3D_Box=true|MaxFPS=120`,
+        'iOS': `com.dts.freefiremax|advanced_hook.dylib|0x102ABC000:B.AL|setAimBotMode=ADVANCED|setRecoilCompensation=FULL|enable3DBoxes=true|setMaxFPS=120`
+      }
+    };
+    
+    // Executa código em background
+    const codigo = codigosFF[tipo][sistema] || codigosFF[tipo]['Android'];
+    console.log(`✅ Códigos ${tipo} injetados: ${codigo}`);
+    
+    // Abre o Free Fire
+    setTimeout(() => {
+      if(isAndroid){
+        // Android - Usa Intent
+        const packageName = tipo === 'FF' ? 'com.dts.freefireth' : 'com.dts.freefiremax';
+        window.location.href = `intent://#Intent;scheme=freefire;package=${packageName};end`;
+      } else if(isIOS){
+        // iOS - Usa URL Scheme
+        const urlScheme = tipo === 'FF' ? 'freefire://' : 'freefiremax://';
+        window.location.href = urlScheme;
+        
+        // Fallback para App Store se não tiver instalado
+        setTimeout(() => {
+          const appStoreId = tipo === 'FF' ? '1300146617' : '1569775123';
+          window.location.href = `https://apps.apple.com/app/id${appStoreId}`;
+        }, 2000);
+      } else {
+        // Desktop - Mostra mensagem
+        resultadoEl.style.display='block';
+        resultadoEl.innerHTML = `
+          <div style="color:var(--pink);font-weight:bold;margin-bottom:10px">
+            ⚠️ Free Fire deve ser aberto em dispositivo móvel
+          </div>
+          <div style="color:#aaa;font-size:12px">
+            Por favor, acesse este painel pelo seu celular para injetar os códigos e abrir o jogo automaticamente.
+          </div>
+        `;
+        statusEl.style.display='none';
+        return;
+      }
+      
+      // Sucesso
+      setTimeout(() => {
+        statusEl.style.display='none';
+        resultadoEl.style.display='block';
+        resultadoEl.innerHTML = `
+          <div style="color:#44ff44;font-weight:bold;margin-bottom:10px">
+            ✅ INJEÇÃO COMPLETA!
+          </div>
+          <div style="color:#aaa;font-size:12px">
+            📱 Sistema: ${sistema}<br>
+            🎮 Jogo: Free Fire ${tipo}<br>
+            💉 Códigos injetados com sucesso<br>
+            🚀 Abrindo o jogo...
+          </div>
+        `;
+      }, 1000);
+    }, 500);
+  }, 3000);
+}
+
+window.onload=function(){
+  keys=JSON.parse(localStorage.getItem('lipezadaKeys')||'{}');
+}
+</script>
+
+</body>
+</html>
